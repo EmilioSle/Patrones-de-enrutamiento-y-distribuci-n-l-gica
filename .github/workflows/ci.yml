@@ -9,6 +9,9 @@ jobs:
   verificar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apilaravel
     steps:
       - uses: actions/checkout@v4
         with:

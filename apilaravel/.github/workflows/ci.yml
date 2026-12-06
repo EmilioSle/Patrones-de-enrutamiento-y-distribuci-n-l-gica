@@ -1,0 +1,31 @@
+name: CI Laravel
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, sqlite3
+          tools: composer:v2
+          coverage: none
+      - name: Instalar dependencias
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Preparar entorno
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+      - name: Validar sintaxis PHP
+        run: git ls-files -z '*.php' | xargs -0 -n 1 php -l
+      - name: Ejecutar pruebas
+        run: php artisan test

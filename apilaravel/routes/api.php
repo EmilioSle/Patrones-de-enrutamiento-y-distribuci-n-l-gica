@@ -6,8 +6,13 @@ use App\Http\Controllers\Api\ExportacionCarritoController;
 use App\Http\Controllers\Api\PublicacionController;
 use App\Http\Controllers\Api\ResumenSolicitudController;
 use App\Http\Middleware\PermisoExplicitoToken;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
+
+Route::get('/health', function (): JsonResponse {
+    return response()->json(['status' => 'ok']);
+});
 
 Route::get('/publicaciones', [PublicacionController::class, 'index'])->name('publicaciones.index');
 Route::get('/publicaciones/{id}', [PublicacionController::class, 'show'])->whereNumber('id')->name('publicaciones.show');
